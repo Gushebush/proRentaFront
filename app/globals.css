@@ -1,4 +1,4 @@
-﻿/* ---------- темы ---------- */
+/* ---------- темы ---------- */
 :root, :root[data-theme="dark"] {
   --bg: #010a12; --panel: #030c0e; --text: #f4f7f2; --muted: #8b9498;
   --accent: #a9de4b; --line: rgba(169, 222, 75, .55); --soft: rgba(169, 222, 75, .09);
@@ -303,33 +303,3 @@ input[type="checkbox"] { accent-color: var(--accent); width: 20px; height: 20px;
 .notice { font-size: 13px; color: var(--down); margin-bottom: 8px; }
 .link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
 .down .link-btn { color: inherit; }
-
-
-/* Interactive transaction entry and category dialog */
-.sheet--cashflow { min-width: 1080px; }
-.sheet__draft td { padding: 8px; vertical-align: top; background: color-mix(in srgb, var(--accent) 5%, var(--panel)); }
-.table-control {
-  width: 100%; min-width: 94px; height: 38px; padding: 0 9px; border: 1px solid var(--line); border-radius: 10px;
-  background: var(--panel); color: var(--text); font: inherit; font-size: 13px;
-}
-.table-control:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.table-control--amount { min-width: 100px; text-align: right; }
-.category-control { display: grid; gap: 6px; min-width: 142px; }
-.category-add { justify-self: start; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 12px; cursor: pointer; }
-.category-add:hover { text-decoration: underline; }
-.table-submit { height: 38px; padding-inline: 14px; white-space: nowrap; font-size: 13px; }
-.row-remove { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--down); font: inherit; font-size: 20px; cursor: pointer; }
-.modal-backdrop { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 20px; background: rgba(0, 0, 0, .62); }
-.category-modal { position: relative; width: min(100%, 440px); padding: 30px; box-shadow: 0 24px 80px rgba(0, 0, 0, .35); }
-.category-modal h2 { margin-right: 28px; font-size: 24px; }
-.category-modal > p { margin-top: 8px; font-size: 14px; line-height: 1.4; }
-.modal-close { position: absolute; top: 16px; right: 18px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--soft); color: var(--text); font: inherit; font-size: 24px; cursor: pointer; }
-.category-form { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
-.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
-.modal-actions .btn--ghost { margin-top: 0; }
-@media (max-width: 720px) { .category-modal { padding: 24px 20px; } }
-
-.form-error { margin-top: 10px; color: var(--down); font-size: 13px; }
-.table-control--amount { appearance: textfield; -moz-appearance: textfield; }
-.table-control--amount::-webkit-inner-spin-button,
-.table-control--amount::-webkit-outer-spin-button { appearance: none; -webkit-appearance: none; margin: 0; }
