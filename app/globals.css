@@ -1,4 +1,4 @@
-/* ---------- темы ---------- */
+﻿/* ---------- С‚РµРјС‹ ---------- */
 :root, :root[data-theme="dark"] {
   --bg: #010a12; --panel: #030c0e; --text: #f4f7f2; --muted: #8b9498;
   --accent: #a9de4b; --line: rgba(169, 222, 75, .55); --soft: rgba(169, 222, 75, .09);
@@ -29,7 +29,7 @@ a { color: inherit; text-decoration: none; }
 .flip { transform: rotate(180deg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ---------- каркас ---------- */
+/* ---------- РєР°СЂРєР°СЃ ---------- */
 .shell {
   display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: var(--gap);
   min-height: 100dvh; padding: 36px; max-width: 1500px; margin-inline: auto;
@@ -37,7 +37,7 @@ a { color: inherit; text-decoration: none; }
 .main { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); transition: background .2s; }
 
-/* ---------- сайдбар ---------- */
+/* ---------- СЃР°Р№РґР±Р°СЂ ---------- */
 .side { display: flex; flex-direction: column; gap: var(--gap); position: sticky; top: 36px; align-self: start; height: calc(100dvh - 72px); }
 .side__nav { padding: 28px 10px 24px; flex: 1 1 auto; }
 .logo { font-size: 60px; line-height: 1; font-weight: 600; color: var(--accent); padding: 0 14px 28px; }
@@ -54,7 +54,7 @@ a { color: inherit; text-decoration: none; }
 .ad--side { flex: 0 0 300px; }
 .ad--inline { display: none; }
 
-/* ---------- шапка ---------- */
+/* ---------- С€Р°РїРєР° ---------- */
 .head {
   display: grid; grid-template-columns: 1fr auto auto auto 44px; align-items: center; gap: 16px;
   grid-template-areas: "title action cur theme avatar";
@@ -80,7 +80,7 @@ a { color: inherit; text-decoration: none; }
   display: grid; place-items: center; background: var(--avatar-bg); color: var(--avatar-fg);
 }
 
-/* переключатель темы */
+/* РїРµСЂРµРєР»СЋС‡Р°С‚РµР»СЊ С‚РµРјС‹ */
 .theme {
   position: relative; width: 68px; height: 36px; padding: 0 9px; border-radius: 999px; cursor: pointer;
   display: flex; align-items: center; justify-content: space-between;
@@ -94,7 +94,7 @@ a { color: inherit; text-decoration: none; }
 .theme svg { position: relative; z-index: 1; }
 :root[data-theme="dark"] .theme svg:last-of-type, :root[data-theme="light"] .theme svg:first-of-type { color: var(--btn-text); }
 
-/* ---------- метрики ---------- */
+/* ---------- РјРµС‚СЂРёРєРё ---------- */
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .stat { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 22px; }
 .stat__label { font-size: 14px;  }
@@ -103,7 +103,7 @@ a { color: inherit; text-decoration: none; }
 .stat__icon { color: var(--accent); flex: none; }
 .stat__icon svg { width: clamp(44px, 4.5vw, 66px); height: auto; stroke-width: 1.25; }
 
-/* ---------- панели ---------- */
+/* ---------- РїР°РЅРµР»Рё ---------- */
 .panels { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--gap); }
 .panels--even { grid-template-columns: 1fr 1fr; }
 .panel { padding: 22px 28px; display: flex; flex-direction: column; min-height: 220px; }
@@ -112,14 +112,14 @@ a { color: inherit; text-decoration: none; }
 .panel__title svg { color: var(--accent); }
 .panel__body { flex: 1; min-height: 0; margin-top: 16px; }
 
-/* курсы валют */
+/* РєСѓСЂСЃС‹ РІР°Р»СЋС‚ */
 .rates li { display: grid; grid-template-columns: 52px 1fr auto 74px; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
 .rates li:last-child { border-bottom: 0; }
 .rates__code { color: var(--accent); font-weight: 700; }
 .rates__name { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rates__chg { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 14px; }
 
-/* круговая диаграмма */
+/* РєСЂСѓРіРѕРІР°СЏ РґРёР°РіСЂР°РјРјР° */
 .donut { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 .donut__svg { width: 190px; height: 190px; flex: none; }
 .donut__num { fill: var(--text); font-family: var(--font-pixel), monospace; font-size: 17px; font-weight: 600; }
@@ -130,7 +130,7 @@ a { color: inherit; text-decoration: none; }
 .legend__val { color: var(--muted); }
 .legend__pct { text-align: right; color: var(--accent); }
 
-/* график */
+/* РіСЂР°С„РёРє */
 .tabs { display: flex; gap: 6px; }
 .tabs button {
   height: 30px; padding: 0 14px; border-radius: 999px; cursor: pointer;
@@ -147,7 +147,7 @@ a { color: inherit; text-decoration: none; }
 .chart__line { fill: none; stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .chart__x { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
 
-/* таблица «как в Excel» */
+/* С‚Р°Р±Р»РёС†Р° В«РєР°Рє РІ ExcelВ» */
 .sheet-wrap { overflow-x: auto; }
 .sheet { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 15px; }
 .sheet th, .sheet td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; white-space: nowrap; }
@@ -156,7 +156,7 @@ a { color: inherit; text-decoration: none; }
 .sheet .num { text-align: right; }
 .sheet tbody tr:hover td { background: var(--soft); }
 
-/* ---------- планшет ---------- */
+/* ---------- РїР»Р°РЅС€РµС‚ ---------- */
 @media (max-width: 1100px) {
   .shell { padding: 24px; grid-template-columns: 76px minmax(0, 1fr); }
   .side { top: 24px; height: calc(100dvh - 48px); }
@@ -172,7 +172,7 @@ a { color: inherit; text-decoration: none; }
   .panels { grid-template-columns: 1fr; }
 }
 
-/* ---------- мобилка ---------- */
+/* ---------- РјРѕР±РёР»РєР° ---------- */
 @media (max-width: 720px) {
   .shell { display: block; padding: 16px 16px 96px; }
   .side { position: fixed; inset: auto 12px 12px 12px; height: auto; z-index: 10; }
@@ -194,7 +194,7 @@ a { color: inherit; text-decoration: none; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
-/* ---------- доп. компоненты ---------- */
+/* ---------- РґРѕРї. РєРѕРјРїРѕРЅРµРЅС‚С‹ ---------- */
 .muted { color: var(--muted); }
 .stack { display: flex; flex-direction: column; gap: var(--gap); }
 .side__nav { overflow-y: auto; }
@@ -222,7 +222,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 20px; height: 20px;
 .banks li:last-child { border-bottom: 0; }
 .setting:last-of-type { border-bottom: 0; }
 
-/* лендинг */
+/* Р»РµРЅРґРёРЅРі */
 .land {
   min-height: 100dvh; padding: 28px 36px 48px; max-width: 1300px; margin-inline: auto;
   background-image: linear-gradient(var(--soft) 1px, transparent 1px), linear-gradient(90deg, var(--soft) 1px, transparent 1px);
@@ -260,3 +260,32 @@ input[type="checkbox"] { accent-color: var(--accent); width: 20px; height: 20px;
 .cur option { background: var(--panel); color: var(--text); }
 .rates__hint { font-size: 13px; margin: -6px 0 6px; }
 @media (max-width: 720px) { .cur { width: 100%; } }
+
+/* Interactive transaction entry and category dialog */
+.sheet--cashflow { min-width: 1080px; }
+.sheet__draft td { padding: 8px; vertical-align: top; background: color-mix(in srgb, var(--accent) 5%, var(--panel)); }
+.table-control {
+  width: 100%; min-width: 94px; height: 38px; padding: 0 9px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--panel); color: var(--text); font: inherit; font-size: 13px;
+}
+.table-control:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.table-control--amount { min-width: 100px; text-align: right; }
+.category-control { display: grid; gap: 6px; min-width: 142px; }
+.category-add { justify-self: start; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 12px; cursor: pointer; }
+.category-add:hover { text-decoration: underline; }
+.table-submit { height: 38px; padding-inline: 14px; white-space: nowrap; font-size: 13px; }
+.row-remove { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--down); font: inherit; font-size: 20px; cursor: pointer; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 20px; background: rgba(0, 0, 0, .62); }
+.category-modal { position: relative; width: min(100%, 440px); padding: 30px; box-shadow: 0 24px 80px rgba(0, 0, 0, .35); }
+.category-modal h2 { margin-right: 28px; font-size: 24px; }
+.category-modal > p { margin-top: 8px; font-size: 14px; line-height: 1.4; }
+.modal-close { position: absolute; top: 16px; right: 18px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--soft); color: var(--text); font: inherit; font-size: 24px; cursor: pointer; }
+.category-form { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.modal-actions .btn--ghost { margin-top: 0; }
+@media (max-width: 720px) { .category-modal { padding: 24px 20px; } }
+
+.form-error { margin-top: 10px; color: var(--down); font-size: 13px; }
+.table-control--amount { appearance: textfield; -moz-appearance: textfield; }
+.table-control--amount::-webkit-inner-spin-button,
+.table-control--amount::-webkit-outer-spin-button { appearance: none; -webkit-appearance: none; margin: 0; }
