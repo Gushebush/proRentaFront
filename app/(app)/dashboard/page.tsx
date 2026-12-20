@@ -4,7 +4,7 @@ import Panel from "@/components/Panel";
 import Donut from "@/components/Donut";
 import ExchangePanel from "@/components/ExchangePanel";
 import { Coins, Wallet, PieChart } from "lucide-react";
-import { balance as b, user, assets } from "@/lib/data";
+import { balance as b, assets } from "@/lib/data";
 import { Money } from "@/components/CurrencyProvider";
 import RatesPanel from "@/components/RatesPanel";
 import TotalBalanceCard from "@/components/TotalBalanceCard";
@@ -14,7 +14,7 @@ export default function DashboardPage() {
   const invested = assets.reduce((s, a) => s + a.value, 0);
   return (
     <>
-      <Header title={`С возвращением, ${user.name}!`} subtitle="сегодня ваш портфель в хорошей форме" />
+      <Header title="Денежный поток" subtitle="Движение средств: доходы и расходы" />
 
       <section className="stats">
         <TotalBalanceCard />

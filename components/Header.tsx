@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { User } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { CurrencySelect } from "./CurrencyProvider";
@@ -15,7 +16,7 @@ export default function Header({ title, subtitle, action }: Props) {
       {action && <button className="btn head__action" type="button">{action}</button>}
       <CurrencySelect className="cur" />
       <ThemeToggle />
-      <button className="avatar" type="button" aria-label="Профиль"><User size={22} /></button>
+      <Link className="avatar" href="/profile" aria-label="Профиль"><User size={22} /></Link>
     </header>
   );
 }

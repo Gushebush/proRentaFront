@@ -150,10 +150,48 @@ a { color: inherit; text-decoration: none; }
 /* таблица «как в Excel» */
 .sheet-wrap { overflow-x: auto; }
 .sheet { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 15px; }
+.cashflow-sheet { min-width: 1050px; table-layout: fixed; }
+.cashflow-entry-row td { vertical-align: top; }
+.cashflow-col-type { width: 9%; }
+.cashflow-col-category { width: 18%; }
+.cashflow-col-amount { width: 16%; }
+.cashflow-col-bank { width: 15%; }
+.cashflow-col-date { width: 14%; }
+.cashflow-col-action { width: 100px; }
 .sheet th, .sheet td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; white-space: nowrap; }
 .sheet th { background: var(--soft); font-weight: 600;  font-size: 13px; }
 .sheet td:last-child { white-space: normal; }
 .sheet .num { text-align: right; }
+.sheet .select, .sheet input { width: 100%; min-width: 0; height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--text); font: inherit; font-size: 13px; }
+.sheet input:focus, .sheet .select:focus { border-color: var(--accent); outline: 0; }
+.sheet .btn { padding: 8px; width: 100%; white-space: nowrap; font-size: 12px; }
+.sheet td > .link-btn { display: block; margin-top: 5px; }
+.cashflow-sheet input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
+.cashflow-sheet input[type="number"]::-webkit-inner-spin-button, .cashflow-sheet input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.cashflow-dropdown { position: relative; z-index: 2; }
+.cashflow-dropdown__trigger, .cashflow-date-trigger { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 34px; padding: 0 9px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--text); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.cashflow-dropdown__trigger span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cashflow-category-chevron { width: 7px; height: 7px; flex: 0 0 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
+.cashflow-category-chevron.is-open { transform: rotate(225deg) translate(-1px, -1px); }
+.cashflow-dropdown__menu { position: absolute; top: calc(100% + 5px); left: 0; right: 0; z-index: 30; max-height: 220px; overflow-y: auto; padding: 5px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 0 12px 28px rgb(0 0 0 / 35%); }
+.cashflow-dropdown__menu button { display: block; width: 100%; padding: 8px 9px; border: 0; border-radius: 7px; background: transparent; color: var(--text); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.cashflow-dropdown__menu button:hover, .cashflow-dropdown__menu button[aria-selected="true"] { background: var(--soft); color: var(--accent); }
+.cashflow-date-picker { position: relative; }
+.cashflow-date-trigger { color: var(--text); }
+.cashflow-date-icon { color: var(--muted); flex: 0 0 auto; }
+.cashflow-calendar { position: fixed; z-index: 80; width: 280px; padding: 13px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); color: var(--text); box-shadow: 0 18px 45px rgb(0 0 0 / 48%); font: inherit; }
+.cashflow-calendar__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; text-transform: capitalize; }
+.cashflow-calendar__head button { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 9px; background: var(--soft); color: var(--text); cursor: pointer; }
+.cashflow-calendar__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cashflow-calendar__grid > span, .cashflow-calendar__grid > button { display: grid; place-items: center; min-width: 0; height: 30px; border: 0; border-radius: 8px; font: inherit; font-size: 12px; }
+.cashflow-calendar__weekday { color: var(--muted); font-size: 10px !important; }
+.cashflow-calendar__grid > button { background: transparent; color: var(--text); cursor: pointer; }
+.cashflow-calendar__grid > button:hover:not(:disabled) { background: var(--soft); color: var(--accent); }
+.cashflow-calendar__grid > button.is-selected { background: var(--accent); color: var(--btn-text); font-weight: 700; }
+.cashflow-calendar__grid > button:disabled { color: var(--muted); opacity: .35; cursor: default; }
+.cashflow-modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgb(0 0 0 / 68%); }
+.cashflow-modal__card { width: min(460px, 100%); max-height: 90dvh; overflow-y: auto; padding: 24px; }
+.cashflow-modal__card .panel__head { margin-bottom: 18px; }
 .sheet tbody tr:hover td { background: var(--soft); }
 
 /* ---------- планшет ---------- */
