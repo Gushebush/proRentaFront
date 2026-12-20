@@ -6,12 +6,12 @@ import AdSlot from "./AdSlot";
 
 // Добавить раздел = добавить строку сюда
 const nav = [
-  { label: "Dashboard", href: "/dashboard", icon: House },
-  { label: "Deposits", href: "/deposits", icon: Landmark },
-  { label: "Investments", href: "/investments", icon: TrendingUp },
-  { label: "Credits", href: "/credits", icon: CreditCard },
-  { label: "Cash Flow", href: "/cashflow", icon: ArrowLeftRight },
-  { label: "Profile", href: "/profile", icon: User },
+  { label: "Главная", href: "/dashboard", icon: House },
+  { label: "Вклады", href: "/deposits", icon: Landmark },
+  { label: "Инвестиции", href: "/investments", icon: TrendingUp },
+  { label: "Кредиты", href: "/credits", icon: CreditCard },
+  { label: "Денежный поток", href: "/cashflow", icon: ArrowLeftRight },
+  { label: "Профиль", href: "/profile", icon: User },
 ];
 
 export default function Sidebar() {
@@ -20,7 +20,7 @@ export default function Sidebar() {
     <aside className="side">
       <div className="card side__nav">
         <Link href="/dashboard" className="logo" aria-label="b_d">b_d</Link>
-        <nav aria-label="Main">
+        <nav aria-label="Основное меню">
           <ul>
             {nav.map(({ label, href, icon: Icon }) => {
               const active = path === href;

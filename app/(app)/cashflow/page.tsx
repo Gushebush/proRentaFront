@@ -19,7 +19,7 @@ export default function CashFlowPage() {
 
   return (
     <>
-      <Header title="Cash Flow" subtitle="движение средств: доходы и расходы" action="+ Add record" />
+      <Header title="Денежный поток" subtitle="движение средств: доходы и расходы" />
       <section className="panels panels--even">
         <Panel title="Доходы" icon={<ArrowDownToLine size={16} />}>
           <Donut data={income} center={sum(income)} centerLabel="за месяц" />

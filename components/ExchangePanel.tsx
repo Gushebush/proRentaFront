@@ -4,6 +4,7 @@ import { TrendingUp, Triangle } from "lucide-react";
 import Panel from "./Panel";
 import PortfolioChart from "./PortfolioChart";
 import { exchanges, months } from "@/lib/data";
+import { fmtPct } from "@/lib/currency";
 
 export default function ExchangePanel() {
   const names = Object.keys(exchanges);
@@ -22,11 +23,11 @@ export default function ExchangePanel() {
   );
 
   return (
-    <Panel title={`${active} index`} icon={<TrendingUp size={16} />} aside={tabs} className="chart-panel">
+    <Panel title={`Индекс ${active}`} icon={<TrendingUp size={16} />} aside={tabs} className="chart-panel">
       <p className="chart__now">
-        {ex.last.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+        {ex.last.toLocaleString("ru-RU", { minimumFractionDigits: 2 })}
         <span className={up ? "up" : "down"}>
-          <Triangle size={12} fill="currentColor" className={up ? "" : "flip"} aria-hidden /> {Math.abs(ex.change)}%
+          <Triangle size={12} fill="currentColor" className={up ? "" : "flip"} aria-hidden /> {fmtPct(ex.change)}
         </span>
       </p>
       <PortfolioChart points={ex.points} labels={months} />

@@ -3,27 +3,29 @@ import StatCard from "@/components/StatCard";
 import Panel from "@/components/Panel";
 import Donut from "@/components/Donut";
 import ExchangePanel from "@/components/ExchangePanel";
-import { Banknote, Coins, Wallet, PieChart } from "lucide-react";
+import { Coins, Wallet, PieChart } from "lucide-react";
 import { balance as b, user, assets } from "@/lib/data";
 import { Money } from "@/components/CurrencyProvider";
 import RatesPanel from "@/components/RatesPanel";
+import TotalBalanceCard from "@/components/TotalBalanceCard";
+import { fmtPct } from "@/lib/currency";
 
 export default function DashboardPage() {
   const invested = assets.reduce((s, a) => s + a.value, 0);
   return (
     <>
-      <Header title={`Welcome back, ${user.name}!`} subtitle="your portfolio performing well today" action="+ Add Asset" />
+      <Header title={`С возвращением, ${user.name}!`} subtitle="сегодня ваш портфель в хорошей форме" />
 
       <section className="stats">
-        <StatCard label="Total portfolio value" value={<Money v={b.total} />} delta={<Money v={b.totalDelta} />} icon={<Banknote />} />
-        <StatCard label="Today's P&L" value={<>+<Money v={b.todayPnl} /></>} positive delta={`${b.todayPnlPct}%`} icon={<Coins />} />
-        <StatCard label="Cash balance" value={<Money v={b.cash} />} icon={<Wallet />} />
+        <TotalBalanceCard />
+        <StatCard label="Прибыль за сегодня" value={<>+<Money v={b.todayPnl} /></>} positive delta={fmtPct(b.todayPnlPct)} icon={<Coins />} />
+        <StatCard label="Денежные средства" value={<Money v={b.cash} />} icon={<Wallet />} />
       </section>
 
       <section className="panels">
         <RatesPanel />
-        <Panel title="Assets by category" icon={<PieChart size={16} />}>
-          <Donut data={assets} center={invested} centerLabel="invested" />
+        <Panel title="Активы по категориям" icon={<PieChart size={16} />}>
+          <Donut data={assets} center={invested} centerLabel="вложено" />
         </Panel>
       </section>
 

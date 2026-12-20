@@ -12,11 +12,11 @@ export default function DepositsPage() {
   const accrued = deposits.reduce((s, d) => s + d.accrued, 0);
   return (
     <>
-      <Header title="Deposits" subtitle="аналитика по вкладам" action="+ Add deposit" />
+      <Header title="Вклады" subtitle="аналитика по вкладам" />
       <section className="stats">
-        <StatCard label="Total deposits" value={<Money v={depositsTotal} />} icon={<PiggyBank />} />
-        <StatCard label="Average rate" value={`${depositsAvgRate}%`} icon={<Percent />} />
-        <StatCard label="Interest accrued" value={<Money v={accrued} />} positive icon={<CalendarClock />} />
+        <StatCard label="Всего во вкладах" value={<Money v={depositsTotal} />} icon={<PiggyBank />} />
+        <StatCard label="Средняя ставка" value={`${depositsAvgRate.toLocaleString("ru-RU")}%`} icon={<Percent />} />
+        <StatCard label="Начислено процентов" value={<Money v={accrued} />} positive icon={<CalendarClock />} />
       </section>
       <section className="panels panels--even">
         <Panel title="Вклады по банкам" icon={<PieChart size={16} />}>
@@ -31,7 +31,7 @@ export default function DepositsPage() {
             { key: "bank", label: "Банк" }, { key: "amount", label: "Сумма", num: true }, { key: "rate", label: "Ставка", num: true },
             { key: "term", label: "Срок" }, { key: "end", label: "Окончание" }, { key: "accrued", label: "Начислено", num: true },
           ]}
-          rows={deposits.map((d) => ({ ...d, amount: <Money v={d.amount} />, rate: `${d.rate}%`, accrued: <span className="up">+<Money v={d.accrued} /></span> }))}
+          rows={deposits.map((d) => ({ ...d, amount: <Money v={d.amount} />, rate: `${d.rate.toLocaleString("ru-RU")}%`, accrued: <span className="up">+<Money v={d.accrued} /></span> }))}
         />
       </Panel>
     </>

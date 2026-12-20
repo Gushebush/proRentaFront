@@ -11,7 +11,7 @@ const pixel = localFont({
   display: "swap",
 });
 
-export const metadata: Metadata = { title: "b_d", description: "Portfolio & cash flow" };
+export const metadata: Metadata = { title: "b_d", description: "Портфель, вклады, кредиты и денежный поток" };
 
 // Ставим тему до первой отрисовки, чтобы не мигало
 const themeScript = `try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}`;

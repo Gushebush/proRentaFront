@@ -8,7 +8,7 @@ import { profile as p, banks } from "@/lib/data";
 export default function ProfilePage() {
   return (
     <>
-      <Header title="Profile" subtitle="данные аккаунта и настройки" />
+      <Header title="Профиль" subtitle="данные аккаунта и настройки" />
       <section className="panels panels--even">
         <Panel title="Личные данные" icon={<User size={16} />}>
           <form className="form">
@@ -26,7 +26,7 @@ export default function ProfilePage() {
         <div className="stack">
           <Panel title="Подключённые банки" icon={<Landmark size={16} />}>
             <ul className="banks">
-              {banks.map((b) => (<li key={b}><span>{b}</span><span className="up">connected</span></li>))}
+              {banks.map((b) => (<li key={b}><span>{b}</span><span className="up">подключён</span></li>))}
             </ul>
           </Panel>
           <Panel title="Настройки" icon={<Settings size={16} />}>

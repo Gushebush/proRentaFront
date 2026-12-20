@@ -260,3 +260,8 @@ input[type="checkbox"] { accent-color: var(--accent); width: 20px; height: 20px;
 .cur option { background: var(--panel); color: var(--text); }
 .rates__hint { font-size: 13px; margin: -6px 0 6px; }
 @media (max-width: 720px) { .cur { width: 100%; } }
+
+.rates { max-height: 270px; overflow-y: auto; padding-right: 6px; }
+.notice { font-size: 13px; color: var(--down); margin-bottom: 8px; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
+.down .link-btn { color: inherit; }

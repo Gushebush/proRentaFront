@@ -15,18 +15,18 @@ export default function InvestmentsPage() {
 
   return (
     <>
-      <Header title="Investments" subtitle="аналитика по инвестициям" action="+ Add asset" />
+      <Header title="Инвестиции" subtitle="аналитика по инвестициям" />
       <section className="stats">
-        <StatCard label="Invested" value={<Money v={invested} />} icon={<Briefcase />} />
-        <StatCard label="Profit for year" value={<>+<Money v={last - first} /></>} positive icon={<Coins />} />
-        <StatCard label="Yield" value={signedPct(growth)} positive icon={<Gauge />} />
+        <StatCard label="Вложено" value={<Money v={invested} />} icon={<Briefcase />} />
+        <StatCard label="Прибыль за год" value={<>+<Money v={last - first} /></>} positive icon={<Coins />} />
+        <StatCard label="Доходность" value={signedPct(growth)} positive icon={<Gauge />} />
       </section>
       <section className="panels panels--even">
         <Panel title="Структура портфеля" icon={<PieChart size={16} />}>
-          <Donut data={assets} center={invested} centerLabel="invested" />
+          <Donut data={assets} center={invested} centerLabel="вложено" />
         </Panel>
         <LineChartPanel title="Стоимость портфеля" icon={<TrendingUp size={16} />}
-          headline={<Money v={last} />} delta={`${growth}%`} points={investHistory} labels={months} />
+          headline={<Money v={last} />} delta={`${growth.toLocaleString("ru-RU")}%`} points={investHistory} labels={months} />
       </section>
       <Panel title="Позиции" icon={<Table2 size={16} />}>
         <Sheet
@@ -35,7 +35,7 @@ export default function InvestmentsPage() {
             { key: "price", label: "Цена", num: true }, { key: "value", label: "Стоимость", num: true }, { key: "pnl", label: "Доход", num: true },
           ]}
           rows={positions.map((p) => ({
-            ticker: p.ticker, category: p.category, qty: p.qty, price: <Money v={p.price} />, value: <Money v={p.qty * p.price} />,
+            ticker: p.ticker, category: p.category, qty: p.qty.toLocaleString("ru-RU"), price: <Money v={p.price} />, value: <Money v={p.qty * p.price} />,
             pnl: <span className={p.pnl >= 0 ? "up" : "down"}>{signedPct(p.pnl)}</span>,
           }))}
         />
