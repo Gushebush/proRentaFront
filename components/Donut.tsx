@@ -3,7 +3,7 @@ import { Money } from "./CurrencyProvider";
 type Slice = { label: string; value: number };
 
 // Круговая диаграмма на чистом SVG, цвета берутся из --c1..--c6 (зависят от темы)
-export default function Donut({ data, center, centerLabel }: { data: Slice[]; center: number; centerLabel: string }) {
+export default function Donut({ data, center, centerLabel, currency = "USD" }: { data: Slice[]; center: number; centerLabel: string; currency?: string }) {
   const total = data.reduce((s, d) => s + d.value, 0);
   const r = 70, C = 2 * Math.PI * r, gap = 3;
   let offset = 0;
@@ -23,7 +23,7 @@ export default function Donut({ data, center, centerLabel }: { data: Slice[]; ce
             return el;
           })}
         </g>
-        <text x="100" y="98" textAnchor="middle" className="donut__num"><Money v={center} compact /></text>
+        <text x="100" y="98" textAnchor="middle" className="donut__num"><Money v={center} from={currency} compact /></text>
         <text x="100" y="118" textAnchor="middle" className="donut__cap">{centerLabel}</text>
       </svg>
 
@@ -32,7 +32,7 @@ export default function Donut({ data, center, centerLabel }: { data: Slice[]; ce
           <li key={d.label}>
             <i style={{ background: `var(--c${(i % 6) + 1})` }} aria-hidden />
             <span className="legend__name">{d.label}</span>
-            <span className="legend__val"><Money v={d.value} /></span>
+            <span className="legend__val"><Money v={d.value} from={currency} /></span>
             <span className="legend__pct">{Math.round((d.value / total) * 100)}%</span>
           </li>
         ))}

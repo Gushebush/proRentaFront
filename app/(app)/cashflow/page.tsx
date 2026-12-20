@@ -1,4 +1,4 @@
-﻿import Header from "@/components/Header";
+import Header from "@/components/Header";
 import CashflowWorkspace from "@/components/CashflowWorkspace";
 
 export default function CashFlowPage() {
